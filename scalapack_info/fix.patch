@@ -23,7 +23,7 @@ index ea883a7..780d03f 100644
        LDZ = DESCZ( LLD_ )
        LDR = DESCRZ( LLD_ )
 diff --git a/SRC/pdstedc.f b/SRC/pdstedc.f
-index c65da48..81ae172 100644
+index c65da48..bd0b160 100644
 --- a/SRC/pdstedc.f
 +++ b/SRC/pdstedc.f
 @@ -128,8 +128,8 @@
@@ -46,7 +46,7 @@ index c65da48..81ae172 100644
  *     ..
  *     .. Intrinsic Functions ..
        INTRINSIC          DBLE, MOD
-@@ -219,11 +219,11 @@
+@@ -219,11 +219,14 @@
              IPQ = IIQ + ( JJQ-1 )*LDQ
              CALL DSTEDC( 'I', N, D, E, Q( IPQ ), LDQ, WORK, LWORK,
       $                   IWORK, LIWORK, INFO )
@@ -57,12 +57,15 @@ index c65da48..81ae172 100644
 +            IF( INFO.NE.0 )
 +     $         INFO = ( N+1 ) + N
           END IF
++*
++*        Return a failure of DSTEDC on all processes.
++*
 +         CALL IGAMX2D( DESCQ( CTXT_ ), 'All', ' ', 1, 1, INFO, 1, -1,
 +     $                 -1, -1, -1, 0 )
           GO TO 10
        END IF
  *
-@@ -246,15 +246,21 @@
+@@ -246,15 +249,21 @@
  *
        CALL PDLAED0( N, D, E, Q, IQ, JQ, DESCQ, WORK, IWORK, INFO )
  *
@@ -87,7 +90,7 @@ index c65da48..81ae172 100644
     10 CONTINUE
  *
 diff --git a/SRC/psstedc.f b/SRC/psstedc.f
-index 47a43dc..e4e00a2 100644
+index 47a43dc..358df86 100644
 --- a/SRC/psstedc.f
 +++ b/SRC/psstedc.f
 @@ -128,8 +128,8 @@
@@ -112,7 +115,7 @@ index 47a43dc..e4e00a2 100644
  *     ..
  *     .. Intrinsic Functions ..
        INTRINSIC          MOD, REAL
-@@ -218,11 +218,11 @@
+@@ -218,11 +218,14 @@
              IPQ = IIQ + ( JJQ-1 )*LDQ
              CALL SSTEDC( 'I', N, D, E, Q( IPQ ), LDQ, WORK, LWORK,
       $                   IWORK, LIWORK, INFO )
@@ -123,12 +126,15 @@ index 47a43dc..e4e00a2 100644
 +            IF( INFO.NE.0 )
 +     $         INFO = ( N+1 ) + N
           END IF
++*
++*        Return a failure of SSTEDC on all processes.
++*
 +         CALL IGAMX2D( DESCQ( CTXT_ ), 'All', ' ', 1, 1, INFO, 1, -1,
 +     $                 -1, -1, -1, 0 )
           GO TO 10
        END IF
  *
-@@ -245,15 +245,21 @@
+@@ -245,15 +248,21 @@
  *
        CALL PSLAED0( N, D, E, Q, IQ, JQ, DESCQ, WORK, IWORK, INFO )
  *
