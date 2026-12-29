@@ -4,7 +4,7 @@ Test cases for a CP2K pull request. CP2K diagonalizes complex matrices, for exam
 
 ![Eigenvalues, run time and memory](figure/wrong_eigenvalues.png)
 
-(a) Lowest 100 of the 2660 eigenvalues of a matrix from the relativistic X2C calculation of ReO₃ at one k-point. (b) Run time and (c) peak memory of a calculation in which PZHEEVD does not fail: ReO₃, PBE, all electrons, 2x2x2 k-points, 6 SCF steps, 4 MPI ranks with 2 OpenMP threads each, slowest and largest value of four runs.
+(a) Lowest 100 of the 2660 eigenvalues of the Dirac matrix that the relativistic X2C method diagonalizes for ReO₃ at one k-point. The eigenvalues reach -93 MeV because of the very steep basis functions; the wrong ones are within 34 eV of zero. (b) Run time and (c) peak memory of a calculation in which PZHEEVD does not fail: ReO₃, PBE, all electrons, 2x2x2 k-points, 6 SCF steps, 4 MPI ranks with 2 OpenMP threads each, mean of four runs. With one MPI rank per k-point, CP2K uses LAPACK here, which reports the error, and the check is not needed.
 
 All runs: CP2K master of 29 December 2026 without and with `pull_request.diff`, OpenBLAS 0.3.30, ScaLAPACK 2.2.2, AMD EPYC (Zen 5).
 
@@ -26,7 +26,7 @@ The largest error with the pull request is 8e-15. Outputs: `outputs/saved_matric
 
 ## Two calculations that aborted
 
-ReO₃ (aug-TZVP-MOLOPT-ae-tier-2) and PtSb₂ (aug-DZVP-MOLOPT-ae-tier-1), PBE, all electrons, X2C. These are the 2 of 1926 calculations of a basis set test that aborted, with "X2C: large components are linearly dependent". They need [cp2k/cp2k#7509](https://github.com/cp2k/cp2k/pull/7509), in which the X2C matrices at the k-points are diagonalized with `cp_cfm_heevd`. `outputs/aborted_runs/before` is that code alone, `after` is that code with this change: both calculations converge. The files `*.dlaed4.log` give the number of calls of DLAED4 and of failed calls for each of the four MPI ranks: one failed call in each calculation.
+ReO₃ (aug-TZVP-MOLOPT-ae-tier-2) and PtSb₂ (aug-DZVP-MOLOPT-ae-tier-1), PBE, all electrons, X2C. These are the 2 of 1926 calculations of a basis set test that aborted, with "X2C: large components are linearly dependent". They need [cp2k/cp2k#7509](https://github.com/cp2k/cp2k/pull/7509), in which the X2C matrices at the k-points are diagonalized with `cp_cfm_heevd`. `outputs/aborted_runs/before` is that code alone, `after` is that code with this change: both calculations converge. The files `*.dlaed4.log` give the number of calls of DLAED4 and of failed calls for each of the four MPI ranks: one failed call in each calculation. The band energies of the two calculations (8 highest occupied and 4 lowest empty bands) differ from those of a quadruple-zeta basis set by 1.1 meV (ReO₃) and 7.5 meV (PtSb₂) on average, as expected for these basis sets.
 
 ## Failure on several MPI ranks
 

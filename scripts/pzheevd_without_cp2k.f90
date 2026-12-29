@@ -69,8 +69,8 @@ contains
       real(dp), intent(out) :: res
       real(dp) :: t(2), wm
       complex(dp), allocatable :: p(:), pc(:)
-      integer :: dp1(9)
-      z = 0; call descinit(dp1, n, 1, nb, nb, 0, 0, ctx, nr, info); allocate (p(nr), pc(nr)); p = 0
+      integer :: dp1(9), info_descinit
+      z = 0; call descinit(dp1, n, 1, nb, nb, 0, 0, ctx, nr, info_descinit); allocate (p(nr), pc(nr)); p = 0
       call pzgemv("C", n, n, one, v, 1, 1, da, x, 1, 1, dx, 1, zero, p, 1, 1, dp1, 1)
       if (mycol == 0) then; do il = 1, numroc(n, nb, myrow, 0, nprow); p(il) = p(il)*w(indxl2g(il, nb, myrow, 0, nprow)); end do; end if
       call pzgemv("N", n, n, one, v, 1, 1, da, p, 1, 1, dp1, 1, zero, z, 1, 1, dx, 1)

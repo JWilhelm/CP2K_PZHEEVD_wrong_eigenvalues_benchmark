@@ -1,5 +1,5 @@
 diff --git a/src/fm/cp_cfm_basic_linalg.F b/src/fm/cp_cfm_basic_linalg.F
-index 0ef2842..7110b42 100644
+index 0ef2842..ce147a9 100644
 --- a/src/fm/cp_cfm_basic_linalg.F
 +++ b/src/fm/cp_cfm_basic_linalg.F
 @@ -43,6 +43,7 @@ MODULE cp_cfm_basic_linalg
@@ -10,28 +10,27 @@ index 0ef2842..7110b42 100644
               cp_cfm_norm, &
               cp_cfm_scale, &
               cp_cfm_scale_and_add, &
-@@ -1437,7 +1438,12 @@ CONTAINS
+@@ -1437,7 +1438,11 @@ CONTAINS
  
        CALL cp_cfm_transpose(matrix, 'C', work)
  
 -      CALL cp_cfm_scale_and_add(z_one, matrix, z_one, work)
 +      ! matrix and work have the same distribution, only their local leading dimensions may differ
-+      CPASSERT(.NOT. matrix%matrix_struct%context /= work%matrix_struct%context)
-+      CPASSERT(matrix%matrix_struct%nrow_block == work%matrix_struct%nrow_block)
-+      CPASSERT(matrix%matrix_struct%ncol_block == work%matrix_struct%ncol_block)
++      IF (ANY(matrix%matrix_struct%descriptor(1:8) /= work%matrix_struct%descriptor(1:8))) &
++         CPABORT("Work space with another distribution than the matrix")
 +      matrix%local_data(1:nrow_local, 1:ncol_local) = matrix%local_data(1:nrow_local, 1:ncol_local) + &
 +                                                      work%local_data(1:nrow_local, 1:ncol_local)
  
        IF (.NOT. PRESENT(workspace)) THEN
           CALL cp_cfm_release(work)
-@@ -1640,4 +1646,42 @@ CONTAINS
+@@ -1640,4 +1645,42 @@ CONTAINS
        CALL timestop(handle)
     END SUBROUTINE cp_cfm_get_diag
  
 +! **************************************************************************************************
-+!> \brief y = A x or y = A^† x
++!> \brief y = A x or y = A^† x, the complex counterpart of cp_fm_matvec
 +!> \param trans 'N' for A, 'C' for A^†
-+!> \param matrix A, square
++!> \param matrix A
 +!> \param x vector, complete on every MPI rank
 +!> \param y vector, complete on every MPI rank
 +! **************************************************************************************************
@@ -68,7 +67,7 @@ index 0ef2842..7110b42 100644
 +
  END MODULE cp_cfm_basic_linalg
 diff --git a/src/fm/cp_cfm_diag.F b/src/fm/cp_cfm_diag.F
-index 08b4833..40ed814 100644
+index 08b4833..7cd567a 100644
 --- a/src/fm/cp_cfm_diag.F
 +++ b/src/fm/cp_cfm_diag.F
 @@ -16,6 +16,8 @@ MODULE cp_cfm_diag
@@ -93,7 +92,7 @@ index 08b4833..40ed814 100644
 +!>        an iteration inside LAPACK (DLAED4) has not converged, and ScaLAPACK does not pass on this error.
 +!>        Therefore V and λ are checked. If they are wrong, A is diagonalised again with PZHEEV, which is slower,
 +!>        but uses the QR algorithm and never calls DLAED4.
-+!> \param matrix A, only the upper triangle is used, overwritten
++!> \param matrix A, only the upper triangle is used; the whole matrix is overwritten
 +!> \param eigenvectors V
 +!> \param eigenvalues λ
  !> \par History
@@ -109,12 +108,13 @@ index 08b4833..40ed814 100644
        COMPLEX(KIND=dp), DIMENSION(:, :), &
           POINTER                               :: v
  #endif
-@@ -263,24 +271,119 @@ CONTAINS
+@@ -263,24 +271,122 @@ CONTAINS
        CALL ieee_set_halting_mode(IEEE_ALL, .FALSE.)
  #endif
  #if defined(__parallel)
 +      ALLOCATE (A_x(n), diagonal(n), x(n))
-+      ! A_ji = A_ij^*: PZHEEVD overwrites only the upper triangle and the diagonal, so A is not lost
++      ! Fill the lower triangle with A_ji = A_ij^*. PZHEEVD does not touch it. With the saved diagonal,
++      ! A can be diagonalised again without a second matrix. The eigenvectors are only work space here.
 +      CALL cp_cfm_uplo_to_full(matrix, eigenvectors)
 +      CALL cp_cfm_get_diag(matrix, diagonal)
 +
@@ -125,6 +125,7 @@ index 08b4833..40ed814 100644
 +      ! A = V λ V^†
        CALL pzheevd('V', 'U', n, m(1, 1), 1, 1, descm, eigenvalues(1), v(1, 1), 1, 1, descv, &
                     work(1), lwork, rwork(1), lrwork, iwork(1), liwork, info)
++      IF (info < 0) CPABORT("Wrong argument of PZHEEVD")
  #else
        CALL zheevd('V', 'U', n, m(1, 1), SIZE(m, 1), eigenvalues(1), &
                    work(1), lwork, rwork(1), lrwork, iwork(1), liwork, info)
@@ -136,6 +137,9 @@ index 08b4833..40ed814 100644
 +      IF (.NOT. eigenpairs_are_correct(eigenvectors, eigenvalues, x, A_x)) THEN
 +         CPWARN("PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV")
 +         CALL diagonalize_lower_triangle_with_pzheev(matrix, diagonal, eigenvectors, eigenvalues, info)
++         IF (.NOT. eigenpairs_are_correct(eigenvectors, eigenvalues, x, A_x)) THEN
++            CPABORT("PZHEEVD and PZHEEV returned wrong eigenpairs")
++         END IF
 +      END IF
 +      DEALLOCATE (A_x, diagonal, x)
  #endif
@@ -154,7 +158,7 @@ index 08b4833..40ed814 100644
 +! **************************************************************************************************
 +!> \brief Checks V V^† x = x and V λ V^† x = A x for one vector x; NaN in V or λ counts as wrong.
 +!>        max_error is far above the relative rounding errors (1.0E-15) and far below the errors of wrong
-+!>        eigenpairs (0.1).
++!>        eigenpairs (0.1). The rounding errors of V λ V^† x scale with the largest |λ|.
 +!> \param eigenvectors V
 +!> \param eigenvalues λ
 +!> \param x vector, complete on every MPI rank
@@ -177,7 +181,7 @@ index 08b4833..40ed814 100644
 +      CALL cp_cfm_matvec('N', eigenvectors, eigenvalues*Vh_x, V_lambda_Vh_x)
 +
 +      correct = NORM2(ABS(V_Vh_x - x)) <= max_error*NORM2(ABS(x)) .AND. &
-+                NORM2(ABS(V_lambda_Vh_x - A_x)) <= max_error*NORM2(ABS(A_x))
++                NORM2(ABS(V_lambda_Vh_x - A_x)) <= max_error*MAXVAL(ABS(eigenvalues))*NORM2(ABS(x))
 +
 +   END FUNCTION eigenpairs_are_correct
 +
@@ -199,8 +203,10 @@ index 08b4833..40ed814 100644
 +      CHARACTER(LEN=*), PARAMETER :: routineN = 'diagonalize_lower_triangle_with_pzheev'
 +
 +      COMPLEX(KIND=dp), ALLOCATABLE, DIMENSION(:)        :: work
-+      INTEGER                                            :: handle, i, lrwork, lwork, n
++      COMPLEX(KIND=dp), DIMENSION(1)                     :: size_work
++      INTEGER                                            :: handle, i, n
 +      REAL(KIND=dp), ALLOCATABLE, DIMENSION(:)           :: rwork
++      REAL(KIND=dp), DIMENSION(1)                        :: size_rwork
 +
 +      CALL timeset(routineN, handle)
 +
@@ -210,17 +216,13 @@ index 08b4833..40ed814 100644
 +      END DO
 +
 +      ! work space query
-+      ALLOCATE (work(1), rwork(1))
 +      CALL pzheev('V', 'L', n, matrix%local_data(1, 1), 1, 1, matrix%matrix_struct%descriptor, eigenvalues(1), &
 +                  eigenvectors%local_data(1, 1), 1, 1, eigenvectors%matrix_struct%descriptor, &
-+                  work(1), -1, rwork(1), -1, info)
-+      lwork = CEILING(REAL(work(1), KIND=dp))
-+      lrwork = CEILING(rwork(1))
-+      DEALLOCATE (work, rwork)
-+      ALLOCATE (work(lwork), rwork(lrwork))
++                  size_work(1), -1, size_rwork(1), -1, info)
++      ALLOCATE (work(CEILING(REAL(size_work(1), KIND=dp))), rwork(CEILING(size_rwork(1))))
 +      CALL pzheev('V', 'L', n, matrix%local_data(1, 1), 1, 1, matrix%matrix_struct%descriptor, eigenvalues(1), &
 +                  eigenvectors%local_data(1, 1), 1, 1, eigenvectors%matrix_struct%descriptor, &
-+                  work(1), lwork, rwork(1), lrwork, info)
++                  work(1), SIZE(work), rwork(1), SIZE(rwork), info)
 +
 +      CALL timestop(handle)
 +
