@@ -1,0 +1,11 @@
+[login4:2204563] SET LD_PRELOAD=/path
+[login4:2204563] SET INJECT_CALL=20
+ERROR STOP Eigenvalues are not ordered
+
+Error termination. Backtrace:
+#0  0x40635b in check_solve
+	at /path:151
+#1  0x402259 in cp_cfm_diag_unittest
+	at /path:38
+#2  0x402259 in main
+	at /path:9

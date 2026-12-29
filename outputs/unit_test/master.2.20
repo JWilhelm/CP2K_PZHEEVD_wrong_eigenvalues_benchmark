@@ -1,0 +1,27 @@
+[login4:2204958] SET LD_PRELOAD=/path
+[login4:2204958] SET INJECT_CALL=20
+ERROR STOP Large eigenpair residual
+
+Error termination. Backtrace:
+ERROR STOP Large eigenpair residual
+
+Error termination. Backtrace:
+#0  0x4053fe in check_solve
+	at /path:152
+#1  0x402259 in cp_cfm_diag_unittest
+	at /path:38
+#2  0x402259 in main
+	at /path:9
+#0  0x4053fe in check_solve
+	at /path:152
+#1  0x402259 in cp_cfm_diag_unittest
+	at /path:38
+#2  0x402259 in main
+	at /path:9
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-login4-2204958@1,1]
+   Exit code:    1
+--------------------------------------------------------------------------

@@ -1,0 +1,3 @@
+[login4:2283903] SET LD_PRELOAD=/path
+[login4:2283903] SET INJECT_CALL=20
+ WARNING in fm/cp_cfm_diag.F:295 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV

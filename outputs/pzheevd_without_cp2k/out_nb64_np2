@@ -1,0 +1,6 @@
+   PZHEEV info     0  time   12.28   workspace (complex numbers / local matrix size)    1.00
+copy    1 info  0 failed DLAED4     0 trace 4.82E-14 Ax 1.18E-15 eig-err 1.85E-15 Ax(QR) 1.27E-15 lower 0.00E+00 t(Ax) 3.00E-03 t(D&C) 2.03E+00
+copy    2 info  0 failed DLAED4     0 trace 4.82E-14 Ax 1.41E-15 eig-err-2.94E-07 Ax(QR)-1.00E+00 lower 0.00E+00 t(Ax) 1.89E-03 t(D&C) 1.40E+00
+copy    3 info  0 failed DLAED4     0 trace 4.39E-14 Ax 1.14E-15 eig-err-2.94E-07 Ax(QR)-1.00E+00 lower 0.00E+00 t(Ax) 1.78E-03 t(D&C) 1.38E+00
+copy    4 info  0 failed DLAED4     0 trace 1.75E-14 Ax 1.01E-15 eig-err-2.94E-07 Ax(QR)-1.00E+00 lower 0.00E+00 t(Ax) 1.72E-03 t(D&C) 1.38E+00
+END
