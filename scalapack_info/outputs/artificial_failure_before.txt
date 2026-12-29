@@ -1,0 +1,55 @@
+# no failure
+PZHEEVD  processes  1  N  200  NB  32  failed LAED4   0  INFO min        0  max        0  eigenvalue error 2.84E-16
+PCHEEVD  processes  1  N  200  NB  32  failed LAED4   0  INFO min        0  max        0  eigenvalue error 4.58E-07
+PDSYEVD  processes  1  N  200  NB  32  failed LAED4   0  INFO min        0  max        0  eigenvalue error 3.29E-16
+PSSYEVD  processes  1  N  200  NB  32  failed LAED4   0  INFO min        0  max        0  eigenvalue error 1.22E-06
+# failure injected on process 0
+PZHEEVD  processes  1  N  200  NB  32  failed LAED4   1  INFO min        0  max        0  eigenvalue error 9.93E-01
+PCHEEVD  processes  1  N  200  NB  32  failed LAED4   1  INFO min        0  max        0  eigenvalue error 9.93E-01
+PDSYEVD  processes  1  N  200  NB  32  failed LAED4   1  INFO min      251  max      251  eigenvalue error 9.94E-01
+PSSYEVD  processes  1  N  200  NB  32  failed LAED4   1  INFO min      251  max      251  eigenvalue error 9.94E-01
+# failure injected on process 0
+PZHEEVD  processes  1  N  200  NB  32  failed LAED4   1  INFO min        0  max        0  eigenvalue error 9.93E-01
+PCHEEVD  processes  1  N  200  NB  32  failed LAED4   1  INFO min        0  max        0  eigenvalue error 9.93E-01
+PDSYEVD  processes  1  N  200  NB  32  failed LAED4   1  INFO min      251  max      251  eigenvalue error 9.94E-01
+PSSYEVD  processes  1  N  200  NB  32  failed LAED4   1  INFO min      251  max      251  eigenvalue error 9.94E-01
+# no failure
+PZHEEVD  processes  2  N  200  NB  32  failed LAED4   0  INFO min        0  max        0  eigenvalue error 7.10E-16
+PCHEEVD  processes  2  N  200  NB  32  failed LAED4   0  INFO min        0  max        0  eigenvalue error 1.53E-07
+PDSYEVD  processes  2  N  200  NB  32  failed LAED4   0  INFO min        0  max        0  eigenvalue error 2.04E-16
+PSSYEVD  processes  2  N  200  NB  32  failed LAED4   0  INFO min        0  max        0  eigenvalue error 1.19E-07
+# failure injected on process 0
+PZHEEVD  processes  2  N  200  NB  32  failed LAED4 593  INFO min        0  max        0  eigenvalue error      NaN
+PCHEEVD  processes  2  N  200  NB  32  failed LAED4 593  INFO min        0  max        0  eigenvalue error      NaN
+PDSYEVD  processes  2  N  200  NB  32  failed LAED4 593  INFO min        0  max        0  eigenvalue error      NaN
+PSSYEVD  processes  2  N  200  NB  32  failed LAED4 593  INFO min        0  max        0  eigenvalue error      NaN
+# failure injected on process 1
+PZHEEVD  processes  2  N  200  NB  32  failed LAED4 593  INFO min        0  max        0  eigenvalue error      NaN
+PCHEEVD  processes  2  N  200  NB  32  failed LAED4 593  INFO min        0  max        0  eigenvalue error      NaN
+PDSYEVD  processes  2  N  200  NB  32  failed LAED4 593  INFO min        0  max        0  eigenvalue error      NaN
+PSSYEVD  processes  2  N  200  NB  32  failed LAED4 593  INFO min        0  max        0  eigenvalue error      NaN
+# no failure
+PZHEEVD  processes  4  N  200  NB  32  failed LAED4   0  INFO min        0  max        0  eigenvalue error 1.42E-16
+PCHEEVD  processes  4  N  200  NB  32  failed LAED4   0  INFO min        0  max        0  eigenvalue error 1.53E-07
+PDSYEVD  processes  4  N  200  NB  32  failed LAED4   0  INFO min        0  max        0  eigenvalue error 4.26E-16
+PSSYEVD  processes  4  N  200  NB  32  failed LAED4   0  INFO min        0  max        0  eigenvalue error 7.63E-08
+# failure injected on process 0
+PZHEEVD  processes  4  N  200  NB  32  failed LAED4   1  INFO min        0  max        0  eigenvalue error 1.64E-04
+PCHEEVD  processes  4  N  200  NB  32  failed LAED4   1  INFO min        0  max        0  eigenvalue error 8.17E-05
+PDSYEVD  processes  4  N  200  NB  32  failed LAED4   1  INFO min        0  max        0  eigenvalue error 3.40E-04
+PSSYEVD  processes  4  N  200  NB  32  failed LAED4   1  INFO min        0  max        0  eigenvalue error 6.44E-05
+# failure injected on process 3
+PZHEEVD  processes  4  N  200  NB  32  failed LAED4   1  INFO min        0  max        0  eigenvalue error 6.40E-05
+PCHEEVD  processes  4  N  200  NB  32  failed LAED4   1  INFO min        0  max        0  eigenvalue error 6.40E-05
+PDSYEVD  processes  4  N  200  NB  32  failed LAED4   1  INFO min        0  max        0  eigenvalue error 1.38E-04
+PSSYEVD  processes  4  N  200  NB  32  failed LAED4   1  INFO min        0  max        0  eigenvalue error 1.38E-04
+# N <= NB, failure injected
+PZHEEVD  processes  4  N   60  NB  64  failed LAED4   1  INFO min        0  max        0  eigenvalue error 9.96E-01
+PCHEEVD  processes  4  N   60  NB  64  failed LAED4   1  INFO min        0  max        0  eigenvalue error 9.96E-01
+PDSYEVD  processes  4  N   60  NB  64  failed LAED4   1  INFO min        0  max      121  eigenvalue error 9.96E-01
+PSSYEVD  processes  4  N   60  NB  64  failed LAED4   1  INFO min        0  max      121  eigenvalue error 9.96E-01
+# N <= NB no failure
+PZHEEVD  processes  4  N   60  NB  64  failed LAED4   0  INFO min        0  max        0  eigenvalue error 9.96E-01
+PCHEEVD  processes  4  N   60  NB  64  failed LAED4   0  INFO min        0  max        0  eigenvalue error 9.96E-01
+PDSYEVD  processes  4  N   60  NB  64  failed LAED4   0  INFO min        0  max        0  eigenvalue error 9.96E-01
+PSSYEVD  processes  4  N   60  NB  64  failed LAED4   0  INFO min        0  max        0  eigenvalue error 9.96E-01

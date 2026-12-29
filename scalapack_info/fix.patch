@@ -1,0 +1,178 @@
+diff --git a/SRC/pcheevd.f b/SRC/pcheevd.f
+index ea883a7..780d03f 100644
+--- a/SRC/pcheevd.f
++++ b/SRC/pcheevd.f
+@@ -133,8 +133,8 @@
+ *                an illegal value, then INFO = -(i*100+j), if the i-th
+ *                argument is a scalar and had an illegal value, then
+ *                INFO = -i.
+-*          > 0:  If INFO = 1 through N, the i(th) eigenvalue did not
+-*                converge in PSLAED3.
++*          > 0:  The tridiagonal eigensolver failed to converge. INFO is
++*                the value returned by PSSTEDC.
+ *
+ *  Alignment requirements
+ *  ======================
+@@ -407,7 +407,7 @@
+      $              DESCRZ )
+       CALL PSSTEDC( 'I', N, W, RWORK( INDE+OFFSET ), RWORK( INDZ ), IZ,
+      $              JZ, DESCRZ, RWORK( INDRWORK ), LLRWORK, IWORK,
+-     $              LIWORK, IINFO )
++     $              LIWORK, INFO )
+ *
+       LDZ = DESCZ( LLD_ )
+       LDR = DESCRZ( LLD_ )
+diff --git a/SRC/pdstedc.f b/SRC/pdstedc.f
+index c65da48..81ae172 100644
+--- a/SRC/pdstedc.f
++++ b/SRC/pdstedc.f
+@@ -128,8 +128,8 @@
+ *     ..
+ *     .. Local Scalars ..
+       LOGICAL            LQUERY
+-      INTEGER            ICOFFQ, IIQ, IPQ, IQCOL, IQROW, IROFFQ, JJQ,
+-     $                   LDQ, LIWMIN, LWMIN, MYCOL, MYROW, NB, NP,
++      INTEGER            ICOFFQ, IINFO, IIQ, IPQ, IQCOL, IQROW, IROFFQ,
++     $                   JJQ, LDQ, LIWMIN, LWMIN, MYCOL, MYROW, NB, NP,
+      $                   NPCOL, NPROW, NQ
+       DOUBLE PRECISION   ORGNRM
+ *     ..
+@@ -141,7 +141,7 @@
+ *     ..
+ *     .. External Subroutines ..
+       EXTERNAL           BLACS_GRIDINFO, CHK1MAT, DLASCL, DSTEDC,
+-     $                   INFOG2L, PDLAED0, PDLASRT, PXERBLA
++     $                   IGAMX2D, INFOG2L, PDLAED0, PDLASRT, PXERBLA
+ *     ..
+ *     .. Intrinsic Functions ..
+       INTRINSIC          DBLE, MOD
+@@ -219,11 +219,11 @@
+             IPQ = IIQ + ( JJQ-1 )*LDQ
+             CALL DSTEDC( 'I', N, D, E, Q( IPQ ), LDQ, WORK, LWORK,
+      $                   IWORK, LIWORK, INFO )
+-            IF( INFO.NE.0 ) THEN
+-               INFO = ( N+1 ) + N
+-               GO TO 10
+-            END IF
++            IF( INFO.NE.0 )
++     $         INFO = ( N+1 ) + N
+          END IF
++         CALL IGAMX2D( DESCQ( CTXT_ ), 'All', ' ', 1, 1, INFO, 1, -1,
++     $                 -1, -1, -1, 0 )
+          GO TO 10
+       END IF
+ *
+@@ -246,15 +246,21 @@
+ *
+       CALL PDLAED0( N, D, E, Q, IQ, JQ, DESCQ, WORK, IWORK, INFO )
+ *
++*     A failure in PDLAED3 is only known to the process on which it
++*     occurred. Return it on all processes.
++*
++      CALL IGAMX2D( DESCQ( CTXT_ ), 'All', ' ', 1, 1, INFO, 1, -1, -1,
++     $              -1, -1, 0 )
++*
+ *     Sort eigenvalues and corresponding eigenvectors
+ *
+       CALL PDLASRT( 'I', N, D, Q, IQ, JQ, DESCQ, WORK, LWORK, IWORK,
+-     $              LIWORK, INFO )
++     $              LIWORK, IINFO )
+ *
+ *           Scale back.
+ *
+       IF( ORGNRM.NE.ZERO )
+-     $   CALL DLASCL( 'G', 0, 0, ONE, ORGNRM, N, 1, D, N, INFO )
++     $   CALL DLASCL( 'G', 0, 0, ONE, ORGNRM, N, 1, D, N, IINFO )
+ *
+    10 CONTINUE
+ *
+diff --git a/SRC/psstedc.f b/SRC/psstedc.f
+index 47a43dc..e4e00a2 100644
+--- a/SRC/psstedc.f
++++ b/SRC/psstedc.f
+@@ -128,8 +128,8 @@
+ *     ..
+ *     .. Local Scalars ..
+       LOGICAL            LQUERY
+-      INTEGER            ICOFFQ, IIQ, IPQ, IQCOL, IQROW, IROFFQ, JJQ,
+-     $                   LDQ, LIWMIN, LWMIN, MYCOL, MYROW, NB, NP,
++      INTEGER            ICOFFQ, IINFO, IIQ, IPQ, IQCOL, IQROW, IROFFQ,
++     $                   JJQ, LDQ, LIWMIN, LWMIN, MYCOL, MYROW, NB, NP,
+      $                   NPCOL, NPROW, NQ
+       REAL               ORGNRM
+ *     ..
+@@ -140,8 +140,8 @@
+       EXTERNAL           INDXG2P, LSAME, NUMROC, SLANST
+ *     ..
+ *     .. External Subroutines ..
+-      EXTERNAL           BLACS_GRIDINFO, CHK1MAT, INFOG2L, PSLAED0,
+-     $                   PSLASRT, PXERBLA, SLASCL, SSTEDC
++      EXTERNAL           BLACS_GRIDINFO, CHK1MAT, IGAMX2D, INFOG2L,
++     $                   PSLAED0, PSLASRT, PXERBLA, SLASCL, SSTEDC
+ *     ..
+ *     .. Intrinsic Functions ..
+       INTRINSIC          MOD, REAL
+@@ -218,11 +218,11 @@
+             IPQ = IIQ + ( JJQ-1 )*LDQ
+             CALL SSTEDC( 'I', N, D, E, Q( IPQ ), LDQ, WORK, LWORK,
+      $                   IWORK, LIWORK, INFO )
+-            IF( INFO.NE.0 ) THEN
+-               INFO = ( N+1 ) + N
+-               GO TO 10
+-            END IF
++            IF( INFO.NE.0 )
++     $         INFO = ( N+1 ) + N
+          END IF
++         CALL IGAMX2D( DESCQ( CTXT_ ), 'All', ' ', 1, 1, INFO, 1, -1,
++     $                 -1, -1, -1, 0 )
+          GO TO 10
+       END IF
+ *
+@@ -245,15 +245,21 @@
+ *
+       CALL PSLAED0( N, D, E, Q, IQ, JQ, DESCQ, WORK, IWORK, INFO )
+ *
++*     A failure in PSLAED3 is only known to the process on which it
++*     occurred. Return it on all processes.
++*
++      CALL IGAMX2D( DESCQ( CTXT_ ), 'All', ' ', 1, 1, INFO, 1, -1, -1,
++     $              -1, -1, 0 )
++*
+ *     Sort eigenvalues and corresponding eigenvectors
+ *
+       CALL PSLASRT( 'I', N, D, Q, IQ, JQ, DESCQ, WORK, LWORK, IWORK,
+-     $              LIWORK, INFO )
++     $              LIWORK, IINFO )
+ *
+ *           Scale back.
+ *
+       IF( ORGNRM.NE.ZERO )
+-     $   CALL SLASCL( 'G', 0, 0, ONE, ORGNRM, N, 1, D, N, INFO )
++     $   CALL SLASCL( 'G', 0, 0, ONE, ORGNRM, N, 1, D, N, IINFO )
+ *
+    10 CONTINUE
+ *
+diff --git a/SRC/pzheevd.f b/SRC/pzheevd.f
+index 598debb..f173411 100644
+--- a/SRC/pzheevd.f
++++ b/SRC/pzheevd.f
+@@ -133,8 +133,8 @@
+ *                an illegal value, then INFO = -(i*100+j), if the i-th
+ *                argument is a scalar and had an illegal value, then
+ *                INFO = -i.
+-*          > 0:  If INFO = 1 through N, the i(th) eigenvalue did not
+-*                converge in PDLAED3.
++*          > 0:  The tridiagonal eigensolver failed to converge. INFO is
++*                the value returned by PDSTEDC.
+ *
+ *  Alignment requirements
+ *  ======================
+@@ -407,7 +407,7 @@
+      $              DESCRZ )
+       CALL PDSTEDC( 'I', N, W, RWORK( INDE+OFFSET ), RWORK( INDZ ), IZ,
+      $              JZ, DESCRZ, RWORK( INDRWORK ), LLRWORK, IWORK,
+-     $              LIWORK, IINFO )
++     $              LIWORK, INFO )
+ *
+       LDZ = DESCZ( LLD_ )
+       LDR = DESCRZ( LLD_ )

@@ -28,6 +28,8 @@ Outputs: `outputs/saved_matrices/`.
 
 `lapack_dlaed4/`: the failure without ScaLAPACK and CP2K, and with a larger number of iterations in DLAED4.
 
+`scalapack_info/`: how ScaLAPACK loses the error, with a possible fix.
+
 ## Two calculations that aborted
 
 ReO₃ (aug-TZVP-MOLOPT-ae-tier-2) and PtSb₂ (aug-DZVP-MOLOPT-ae-tier-1), PBE, all electrons, X2C. These are the 2 of 1926 calculations of a basis set test that aborted, with "X2C: large components are linearly dependent" (`outputs/aborted_runs/before`). They need [cp2k/cp2k#7509](https://github.com/cp2k/cp2k/pull/7509), in which the X2C matrices at the k-points are diagonalized with `cp_cfm_heevd`. The files `*.dlaed4.log` give the number of calls of DLAED4 and of failed calls for each of the four MPI ranks: one failed call in each calculation.

@@ -1,0 +1,360 @@
+SCALAPACK symmetric Eigendecomposition routines.
+' '                                                                             
+ 
+Running tests of the parallel symmetric eigenvalue routine:  PSSYEVX & PSSYEV &  PSSYEVD.
+The following scaled residual checks will be computed:
+ ||AQ - QL|| / ((abstol + ||A|| * eps) * N)
+ ||Q^T*Q - I|| / (N * eps)
+
+An explanation of the input/output parameters follows:
+RESULT   : passed; or an indication of which eigen request test failed
+N        : The number of rows and columns of the matrix A.
+P        : The number of process rows.
+Q        : The number of process columns.
+NB       : The size of the square blocks the matrix A is split into.
+THRESH   : If a residual value is less than THRESH, RESULT is flagged as PASSED.
+         : the QTQ norm is allowed to exceed THRESH for those eigenvectors
+         :  which could not be reorthogonalized for lack of workspace.
+TYP      : matrix type (see PSSEPtst.f).
+SUB      : Subtests (see PSSEPtst).f
+CHK      : ||AQ - QL|| / ((abstol + ||A|| * eps) * N)
+QTQ      : ||Q^T*Q - I||/ (N * eps)
+         : when the adjusted QTQ exceeds THRESH
+ the adjusted QTQ norm is printed
+         : otherwise the true QTQ norm is printed
+           If NT>1, CHK and QTQ are the max over all eigen request tests
+TEST     : EVX - testing PSSYEVX, EV - testing PSSYEV
+ 
+     N  NB   P   Q TYP SUB   WALL      CPU      CHK       QTQ    CHECK    TEST
+ ----- --- --- --- --- --- -------- -------- --------- --------- -----    ----
+'TEST 1 - test tiny matrices - different process configurations'                
+     0   1   1   2   8   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     0   1   1   2   8   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     0   1   1   2   8   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     0   1   1   1   8   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     0   1   1   1   8   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     0   1   1   1   8   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     1   1   1   2   8   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     1   1   1   2   8   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     1   1   1   2   8   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     1   1   1   1   8   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     1   1   1   1   8   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     1   1   1   1   8   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     2   1   1   2   8   N     0.00    -1.00  0.89      0.56     PASSED   EVX  
+     2   1   1   2   8   N     0.00    -1.00  0.89      0.56     PASSED   EV   
+     2   1   1   2   8   N     0.00    -1.00  0.22      0.62E-01 PASSED   EVD  
+     2   1   1   1   8   N     0.00    -1.00  0.47      0.88     PASSED   EVX  
+     2   1   1   1   8   N     0.00    -1.00  0.47      0.88     PASSED   EV   
+     2   1   1   1   8   N     0.00    -1.00  0.47      0.50     PASSED   EVD  
+'TEST 2 - test tiny matrices - all requests'                                    
+     0   1   1   2   8   Y     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     1   1   1   2   8   Y     0.00    -1.00   0.0       0.0     PASSED   EVX  
+'TEST 3 - test a small matrix - all types'                                      
+     5   1   1   1   1   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     5   1   1   1   1   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     5   1   1   1   1   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     5   1   1   1   2   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     5   1   1   1   2   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     5   1   1   1   2   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     5   1   1   1   3   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     5   1   1   1   3   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     5   1   1   1   3   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     5   1   1   1   4   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     5   1   1   1   4   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     5   1   1   1   4   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     5   1   1   1   5   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     5   1   1   1   5   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     5   1   1   1   5   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     5   1   1   1   6   N     0.00    -1.00  0.25       0.0     PASSED   EVX  
+     5   1   1   1   6   N     0.00    -1.00  0.25       0.0     PASSED   EV   
+     5   1   1   1   6   N     0.00    -1.00  0.25       0.0     PASSED   EVD  
+     5   1   1   1   7   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     5   1   1   1   7   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     5   1   1   1   7   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     5   1   1   1   8   N     0.00    -1.00  0.41       1.2     PASSED   EVX  
+     5   1   1   1   8   N     0.00    -1.00  0.41       1.2     PASSED   EV   
+     5   1   1   1   8   N     0.00    -1.00  0.81       1.2     PASSED   EVD  
+     5   1   1   1   9   N     0.00    -1.00  0.46      0.54     PASSED   EVX  
+     5   1   1   1   9   N     0.00    -1.00  0.46      0.54     PASSED   EV   
+     5   1   1   1   9   N     0.00    -1.00  0.55      0.73     PASSED   EVD  
+     5   1   1   1  10   N     0.00    -1.00  0.22      0.79     PASSED   EVX  
+     5   1   1   1  10   N     0.00    -1.00  0.22      0.79     PASSED   EV   
+     5   1   1   1  10   N     0.00    -1.00  0.47       1.1     PASSED   EVD  
+     5   1   1   1  11   N     0.00    -1.00  0.37      0.99     PASSED   EVX  
+     5   1   1   1  11   N     0.00    -1.00  0.37      0.99     PASSED   EV   
+     5   1   1   1  11   N     0.00    -1.00  0.23       1.1     PASSED   EVD  
+     5   1   1   1  12   N     0.00    -1.00  0.54       1.2     PASSED   EVX  
+     5   1   1   1  12   N     0.00    -1.00  0.54       1.2     PASSED   EV   
+     5   1   1   1  12   N     0.00    -1.00  0.67       1.7     PASSED   EVD  
+     5   1   1   1  13   N     0.00    -1.00  0.23      0.62     PASSED   EVX  
+     5   1   1   1  13   N     0.00    -1.00  0.23      0.62     PASSED   EV   
+     5   1   1   1  13   N     0.00    -1.00  0.42      0.85     PASSED   EVD  
+     5   1   1   1  14   N     0.00    -1.00  0.23      0.62     PASSED   EVX  
+     5   1   1   1  14   N     0.00    -1.00  0.23      0.62     PASSED   EV   
+     5   1   1   1  14   N     0.00    -1.00  0.42      0.85     PASSED   EVD  
+     5   1   1   1  15   N     0.00    -1.00  0.23      0.62     PASSED   EVX  
+     5   1   1   1  15   N     0.00    -1.00  0.23      0.62     PASSED   EV   
+     5   1   1   1  15   N     0.00    -1.00  0.42      0.85     PASSED   EVD  
+     5   1   1   1  16   N     0.00    -1.00  0.39       1.5     PASSED   EVX  
+     5   1   1   1  16   N     0.00    -1.00  0.39       1.5     PASSED   EV   
+     5   1   1   1  16   N     0.00    -1.00  0.49      0.87     PASSED   EVD  
+     5   1   1   1  17   N     0.00    -1.00  0.28      0.65     PASSED   EVX  
+     5   1   1   1  17   N     0.00    -1.00  0.28      0.65     PASSED   EV   
+     5   1   1   1  17   N     0.00    -1.00  0.50       1.5     PASSED   EVD  
+     5   1   1   1  18   N     0.00    -1.00  0.15      0.61     PASSED   EVX  
+     5   1   1   1  18   N     0.00    -1.00  0.15      0.61     PASSED   EV   
+     5   1   1   1  18   N     0.00    -1.00  0.25       1.2     PASSED   EVD  
+     5   1   1   1  19   N     0.00    -1.00  0.30      0.85     PASSED   EVX  
+     5   1   1   1  19   N     0.00    -1.00  0.30      0.85     PASSED   EV   
+     5   1   1   1  19   N     0.00    -1.00  0.51       1.8     PASSED   EVD  
+     5   1   1   1  20   N     0.00    -1.00  0.26      0.65     PASSED   EVX  
+     5   1   1   1  20   N     0.00    -1.00  0.26      0.65     PASSED   EV   
+     5   1   1   1  20   N     0.00    -1.00  0.98       2.2     PASSED   EVD  
+     5   1   1   1  21   N     0.00    -1.00  0.95E-01  0.48E-01 PASSED   EVX  
+     5   1   1   1  21   N     0.00    -1.00  0.95E-01  0.48E-01 PASSED   EV   
+     5   1   1   1  21   N     0.00    -1.00  0.38      0.77     PASSED   EVD  
+     5   1   1   1  22   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     5   1   1   1  22   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     5   1   1   1  22   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     5   2   1   2   1   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     5   2   1   2   1   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     5   2   1   2   1   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     5   2   1   2   2   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     5   2   1   2   2   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     5   2   1   2   2   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     5   2   1   2   3   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     5   2   1   2   3   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     5   2   1   2   3   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     5   2   1   2   4   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     5   2   1   2   4   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     5   2   1   2   4   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     5   2   1   2   5   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     5   2   1   2   5   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     5   2   1   2   5   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     5   2   1   2   6   N     0.00    -1.00  0.25       0.0     PASSED   EVX  
+     5   2   1   2   6   N     0.00    -1.00  0.25       0.0     PASSED   EV   
+     5   2   1   2   6   N     0.00    -1.00  0.25       0.0     PASSED   EVD  
+     5   2   1   2   7   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     5   2   1   2   7   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     5   2   1   2   7   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+     5   2   1   2   8   N     0.00    -1.00  0.32       1.2     PASSED   EVX  
+     5   2   1   2   8   N     0.00    -1.00  0.32       1.2     PASSED   EV   
+     5   2   1   2   8   N     0.00    -1.00  0.68       1.2     PASSED   EVD  
+     5   2   1   2   9   N     0.00    -1.00  0.31      0.64     PASSED   EVX  
+     5   2   1   2   9   N     0.00    -1.00  0.31      0.64     PASSED   EV   
+     5   2   1   2   9   N     0.00    -1.00  0.46      0.80     PASSED   EVD  
+     5   2   1   2  10   N     0.00    -1.00  0.24       1.0     PASSED   EVX  
+     5   2   1   2  10   N     0.00    -1.00  0.24       1.0     PASSED   EV   
+     5   2   1   2  10   N     0.00    -1.00  0.73      0.70     PASSED   EVD  
+     5   2   1   2  11   N     0.00    -1.00  0.31       1.2     PASSED   EVX  
+     5   2   1   2  11   N     0.00    -1.00  0.31       1.2     PASSED   EV   
+     5   2   1   2  11   N     0.00    -1.00  0.42       1.5     PASSED   EVD  
+     5   2   1   2  12   N     0.00    -1.00  0.75       1.7     PASSED   EVX  
+     5   2   1   2  12   N     0.00    -1.00  0.75       1.7     PASSED   EV   
+     5   2   1   2  12   N     0.00    -1.00  0.63       1.3     PASSED   EVD  
+     5   2   1   2  13   N     0.00    -1.00  0.53       2.0     PASSED   EVX  
+     5   2   1   2  13   N     0.00    -1.00  0.53       2.0     PASSED   EV   
+     5   2   1   2  13   N     0.00    -1.00  0.26       1.1     PASSED   EVD  
+     5   2   1   2  14   N     0.00    -1.00  0.53       2.0     PASSED   EVX  
+     5   2   1   2  14   N     0.00    -1.00  0.53       2.0     PASSED   EV   
+     5   2   1   2  14   N     0.00    -1.00  0.26       1.1     PASSED   EVD  
+     5   2   1   2  15   N     0.00    -1.00  0.53       2.0     PASSED   EVX  
+     5   2   1   2  15   N     0.00    -1.00  0.53       2.0     PASSED   EV   
+     5   2   1   2  15   N     0.00    -1.00  0.26       1.1     PASSED   EVD  
+     5   2   1   2  16   N     0.00    -1.00  0.27      0.89     PASSED   EVX  
+     5   2   1   2  16   N     0.00    -1.00  0.27      0.89     PASSED   EV   
+     5   2   1   2  16   N     0.00    -1.00  0.38      0.70     PASSED   EVD  
+     5   2   1   2  17   N     0.00    -1.00  0.82       1.6     PASSED   EVX  
+     5   2   1   2  17   N     0.00    -1.00  0.82       1.6     PASSED   EV   
+     5   2   1   2  17   N     0.00    -1.00  0.67       1.6     PASSED   EVD  
+     5   2   1   2  18   N     0.00    -1.00  0.21      0.61     PASSED   EVX  
+     5   2   1   2  18   N     0.00    -1.00  0.21      0.61     PASSED   EV   
+     5   2   1   2  18   N     0.00    -1.00  0.39      0.74     PASSED   EVD  
+     5   2   1   2  19   N     0.00    -1.00  0.70       1.3     PASSED   EVX  
+     5   2   1   2  19   N     0.00    -1.00  0.70       1.3     PASSED   EV   
+     5   2   1   2  19   N     0.00    -1.00  0.82       1.4     PASSED   EVD  
+     5   2   1   2  20   N     0.00    -1.00  0.43       1.1     PASSED   EVX  
+     5   2   1   2  20   N     0.00    -1.00  0.43       1.1     PASSED   EV   
+     5   2   1   2  20   N     0.00    -1.00  0.45       1.8     PASSED   EVD  
+     5   2   1   2  21   N     0.00    -1.00  0.16      0.24     PASSED   EVX  
+     5   2   1   2  21   N     0.00    -1.00  0.16      0.24     PASSED   EV   
+     5   2   1   2  21   N     0.00    -1.00  0.20      0.22     PASSED   EVD  
+     5   2   1   2  22   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     5   2   1   2  22   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+     5   2   1   2  22   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+'TEST 4 - test a small matrix - all requests'                                   
+     4   1   1   1  10   Y     0.00    -1.00  0.53       1.1     PASSED   EVX  
+     4   1   1   1  22   Y     0.00    -1.00   0.0       0.0     PASSED   EVX  
+     4   2   1   2  10   Y     0.00    -1.00  0.31      0.69     PASSED   EVX  
+     4   2   1   2  22   Y     0.00    -1.00   0.0       0.0     PASSED   EVX  
+'TEST 5 - test a small matrix - all processor configurations'                   
+     6   1   1   1   8   N     0.00    -1.00  0.19      0.53     PASSED   EVX  
+     6   1   1   1   8   N     0.00    -1.00  0.19      0.53     PASSED   EV   
+     6   1   1   1   8   N     0.00    -1.00  0.49       1.3     PASSED   EVD  
+     6   1   1   1   8   N     0.00    -1.00  0.28      0.90     PASSED   EVX  
+     6   1   1   1   8   N     0.00    -1.00  0.28      0.90     PASSED   EV   
+     6   1   1   1   8   N     0.00    -1.00  0.58       1.5     PASSED   EVD  
+     6   3   1   1   8   N     0.00    -1.00  0.36      0.69     PASSED   EVX  
+     6   3   1   1   8   N     0.00    -1.00  0.36      0.69     PASSED   EV   
+     6   3   1   1   8   N     0.00    -1.00  0.70       2.1     PASSED   EVD  
+     6   3   1   1   8   N     0.00    -1.00  0.31      0.87     PASSED   EVX  
+     6   3   1   1   8   N     0.00    -1.00  0.31      0.87     PASSED   EV   
+     6   3   1   1   8   N     0.00    -1.00  0.41       1.5     PASSED   EVD  
+     6   1   2   1   8   N     0.00    -1.00  0.78       1.4     PASSED   EVX  
+     6   1   2   1   8   N     0.00    -1.00  0.78       1.4     PASSED   EV   
+     6   1   2   1   8   N     0.00    -1.00  0.75       1.8     PASSED   EVD  
+     6   1   2   1   8   N     0.00    -1.00  0.21      0.49     PASSED   EVX  
+     6   1   2   1   8   N     0.00    -1.00  0.21      0.49     PASSED   EV   
+     6   1   2   1   8   N     0.00    -1.00  0.29      0.88     PASSED   EVD  
+     6   1   1   2   8   N     0.00    -1.00  0.40       1.5     PASSED   EVX  
+     6   1   1   2   8   N     0.00    -1.00  0.40       1.5     PASSED   EV   
+     6   1   1   2   8   N     0.00    -1.00  0.50       1.6     PASSED   EVD  
+     6   1   1   2   8   N     0.00    -1.00  0.23      0.80     PASSED   EVX  
+     6   1   1   2   8   N     0.00    -1.00  0.23      0.80     PASSED   EV   
+     6   1   1   2   8   N     0.00    -1.00  0.33      0.90     PASSED   EVD  
+     6   2   2   1   8   N     0.00    -1.00  0.19       1.7     PASSED   EVX  
+     6   2   2   1   8   N     0.00    -1.00  0.19       1.7     PASSED   EV   
+     6   2   2   1   8   N     0.00    -1.00  0.25      0.73     PASSED   EVD  
+     6   2   2   1   8   N     0.00    -1.00  0.31      0.99     PASSED   EVX  
+     6   2   2   1   8   N     0.00    -1.00  0.31      0.99     PASSED   EV   
+     6   2   2   1   8   N     0.00    -1.00  0.56       1.4     PASSED   EVD  
+     6   2   1   2   8   N     0.00    -1.00  0.26      0.96     PASSED   EVX  
+     6   2   1   2   8   N     0.00    -1.00  0.26      0.96     PASSED   EV   
+     6   2   1   2   8   N     0.00    -1.00  0.26      0.60     PASSED   EVD  
+     6   2   1   2   8   N     0.00    -1.00  0.40      0.98     PASSED   EVX  
+     6   2   1   2   8   N     0.00    -1.00  0.40      0.98     PASSED   EV   
+     6   2   1   2   8   N     0.00    -1.00  0.36       1.0     PASSED   EVD  
+     6   1   3   1   8   N     0.00    -1.00  0.32       1.1     PASSED   EVX  
+     6   1   3   1   8   N     0.00    -1.00  0.32       1.1     PASSED   EV   
+     6   1   3   1   8   N     0.00    -1.00  0.40       1.6     PASSED   EVD  
+     6   1   3   1   8   N     0.00    -1.00  0.45       1.4     PASSED   EVX  
+     6   1   3   1   8   N     0.00    -1.00  0.45       1.4     PASSED   EV   
+     6   1   3   1   8   N     0.00    -1.00  0.58       1.5     PASSED   EVD  
+     6   1   1   3   8   N     0.00    -1.00  0.24       1.3     PASSED   EVX  
+     6   1   1   3   8   N     0.00    -1.00  0.24       1.3     PASSED   EV   
+     6   1   1   3   8   N     0.00    -1.00  0.40       1.6     PASSED   EVD  
+     6   1   1   3   8   N     0.00    -1.00  0.41       1.1     PASSED   EVX  
+     6   1   1   3   8   N     0.00    -1.00  0.41       1.1     PASSED   EV   
+     6   1   1   3   8   N     0.00    -1.00  0.33       1.2     PASSED   EVD  
+     6   2   3   1   8   N     0.00    -1.00  0.48       1.3     PASSED   EVX  
+     6   2   3   1   8   N     0.00    -1.00  0.48       1.3     PASSED   EV   
+     6   2   3   1   8   N     0.00    -1.00  0.35      0.94     PASSED   EVD  
+     6   2   3   1   8   N     0.00    -1.00  0.34       1.1     PASSED   EVX  
+     6   2   3   1   8   N     0.00    -1.00  0.34       1.1     PASSED   EV   
+     6   2   3   1   8   N     0.00    -1.00  0.29      0.88     PASSED   EVD  
+     6   2   1   3   8   N     0.00    -1.00  0.38      0.98     PASSED   EVX  
+     6   2   1   3   8   N     0.00    -1.00  0.38      0.98     PASSED   EV   
+     6   2   1   3   8   N     0.00    -1.00  0.60       1.2     PASSED   EVD  
+     6   2   1   3   8   N     0.00    -1.00  0.39       1.2     PASSED   EVX  
+     6   2   1   3   8   N     0.00    -1.00  0.39       1.2     PASSED   EV   
+     6   2   1   3   8   N     0.00    -1.00  0.42       1.7     PASSED   EVD  
+     6   1   2   2   8   N     0.00    -1.00  0.38      0.67     PASSED   EVX  
+     6   1   2   2   8   N     0.00    -1.00  0.38      0.67     PASSED   EV   
+     6   1   2   2   8   N     0.00    -1.00  0.35      0.95     PASSED   EVD  
+     6   1   2   2   8   N     0.00    -1.00  0.30      0.70     PASSED   EVX  
+     6   1   2   2   8   N     0.00    -1.00  0.30      0.70     PASSED   EV   
+     6   1   2   2   8   N     0.00    -1.00  0.40       1.3     PASSED   EVD  
+     6   2   2   2   8   N     0.00    -1.00  0.38       1.1     PASSED   EVX  
+     6   2   2   2   8   N     0.00    -1.00  0.38       1.1     PASSED   EV   
+     6   2   2   2   8   N     0.00    -1.00  0.35       1.3     PASSED   EVD  
+     6   2   2   2   8   N     0.00    -1.00  0.36      0.78     PASSED   EVX  
+     6   2   2   2   8   N     0.00    -1.00  0.36      0.78     PASSED   EV   
+     6   2   2   2   8   N     0.00    -1.00  0.38       1.2     PASSED   EVD  
+     6   3   2   2   8   N     0.00    -1.00  0.37       1.2     PASSED   EVX  
+     6   3   2   2   8   N     0.00    -1.00  0.37       1.2     PASSED   EV   
+     6   3   2   2   8   N     0.00    -1.00  0.34      0.92     PASSED   EVD  
+     6   3   2   2   8   N     0.00    -1.00  0.33       1.2     PASSED   EVX  
+     6   3   2   2   8   N     0.00    -1.00  0.33       1.2     PASSED   EV   
+     6   3   2   2   8   N     0.00    -1.00  0.39      0.73     PASSED   EVD  
+'TEST 6 - test a medium matrix - hard matrix types'                             
+    21   8   2   2   9   N     0.00    -1.00  0.11      0.58     PASSED   EVX  
+    21   8   2   2   9   N     0.00    -1.00  0.11      0.58     PASSED   EV   
+    21   8   2   2   9   N     0.00    -1.00  0.13      0.85     PASSED   EVD  
+    21   8   2   2  10   N     0.00    -1.00  0.13      0.99     PASSED   EVX  
+    21   8   2   2  10   N     0.00    -1.00  0.13      0.99     PASSED   EV   
+    21   8   2   2  10   N     0.00    -1.00  0.14      0.70     PASSED   EVD  
+    21   8   2   2  21   N     0.00    -1.00  0.77E-01  0.16     PASSED   EVX  
+    21   8   2   2  21   N     0.00    -1.00  0.77E-01  0.16     PASSED   EV   
+    21   8   2   2  21   N     0.00    -1.00  0.12      0.22     PASSED   EVD  
+    21   8   2   2  22   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+    21   8   2   2  22   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+    21   8   2   2  22   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+'TEST 7 - test a medium matrix - all processor configurations'                  
+    27   1   1   1  10   N     0.00    -1.00  0.55E-01   2.1     PASSED   EVX  
+    27   1   1   1  10   N     0.00    -1.00  0.55E-01   2.1     PASSED   EV   
+    27   1   1   1  10   N     0.00    -1.00  0.67E-01  0.93     PASSED   EVD  
+    27   3   1   1  10   N     0.00    -1.00  0.36E-01  0.92     PASSED   EVX  
+    27   3   1   1  10   N     0.00    -1.00  0.36E-01  0.92     PASSED   EV   
+    27   3   1   1  10   N     0.00    -1.00  0.50E-01  0.98     PASSED   EVD  
+    27   1   2   1  10   N     0.00    -1.00  0.26E-01   1.0     PASSED   EVX  
+    27   1   2   1  10   N     0.00    -1.00  0.26E-01   1.0     PASSED   EV   
+    27   1   2   1  10   N     0.00    -1.00  0.54E-01  0.68     PASSED   EVD  
+    27   1   1   2  10   N     0.00    -1.00  0.37E-01  0.61     PASSED   EVX  
+    27   1   1   2  10   N     0.00    -1.00  0.37E-01  0.61     PASSED   EV   
+    27   1   1   2  10   N     0.00    -1.00  0.47E-01  0.58     PASSED   EVD  
+    27   2   2   1  10   N     0.00    -1.00  0.40E-01  0.59     PASSED   EVX  
+    27   2   2   1  10   N     0.00    -1.00  0.40E-01  0.59     PASSED   EV   
+    27   2   2   1  10   N     0.00    -1.00  0.51E-01  0.52     PASSED   EVD  
+    27   2   1   2  10   N     0.00    -1.00  0.94E-01  0.75     PASSED   EVX  
+    27   2   1   2  10   N     0.00    -1.00  0.94E-01  0.75     PASSED   EV   
+    27   2   1   2  10   N     0.00    -1.00  0.12      0.53     PASSED   EVD  
+    27   1   3   1  10   N     0.00    -1.00  0.38E-01  0.61     PASSED   EVX  
+    27   1   3   1  10   N     0.00    -1.00  0.38E-01  0.61     PASSED   EV   
+    27   1   3   1  10   N     0.00    -1.00  0.78E-01  0.59     PASSED   EVD  
+    27   1   1   3  10   N     0.00    -1.00  0.65E-01  0.65     PASSED   EVX  
+    27   1   1   3  10   N     0.00    -1.00  0.65E-01  0.65     PASSED   EV   
+    27   1   1   3  10   N     0.00    -1.00  0.67E-01  0.60     PASSED   EVD  
+    27   2   3   1  10   N     0.00    -1.00  0.30E-01   1.3     PASSED   EVX  
+    27   2   3   1  10   N     0.00    -1.00  0.30E-01   1.3     PASSED   EV   
+    27   2   3   1  10   N     0.00    -1.00  0.36E-01  0.79     PASSED   EVD  
+    27   2   1   3  10   N     0.00    -1.00  0.61E-01   2.0     PASSED   EVX  
+    27   2   1   3  10   N     0.00    -1.00  0.61E-01   2.0     PASSED   EV   
+    27   2   1   3  10   N     0.00    -1.00  0.84E-01  0.57     PASSED   EVD  
+    27   1   2   2  10   N     0.00    -1.00  0.11       1.3     PASSED   EVX  
+    27   1   2   2  10   N     0.00    -1.00  0.11       1.3     PASSED   EV   
+    27   1   2   2  10   N     0.00    -1.00  0.88E-01  0.65     PASSED   EVD  
+    27   2   2   2  10   N     0.00    -1.00  0.41E-01  0.84     PASSED   EVX  
+    27   2   2   2  10   N     0.00    -1.00  0.41E-01  0.84     PASSED   EV   
+    27   2   2   2  10   N     0.00    -1.00  0.44E-01  0.53     PASSED   EVD  
+    27   3   2   2  10   N     0.00    -1.00  0.10      0.59     PASSED   EVX  
+    27   3   2   2  10   N     0.00    -1.00  0.10      0.59     PASSED   EV   
+    27   3   2   2  10   N     0.00    -1.00  0.85E-01  0.51     PASSED   EVD  
+'TEST 8 - test a medium matrix - L and U'                                       
+    24   1   1   1  22   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+    24   1   1   1  22   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+    24   1   1   1  22   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+    24   1   1   1  22   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+    24   1   1   1  22   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+    24   1   1   1  22   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+    24   3   1   2  22   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+    24   3   1   2  22   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+    24   3   1   2  22   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+    24   3   1   2  22   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+    24   3   1   2  22   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+    24   3   1   2  22   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+    24   1   3   1  22   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+    24   1   3   1  22   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+    24   1   3   1  22   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+    24   1   3   1  22   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+    24   1   3   1  22   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+    24   1   3   1  22   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+    24   1   1   4  22   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+    24   1   1   4  22   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+    24   1   1   4  22   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+    24   1   1   4  22   N     0.00    -1.00   0.0       0.0     PASSED   EVX  
+    24   1   1   4  22   N     0.00    -1.00   0.0       0.0     PASSED   EV   
+    24   1   1   4  22   N     0.00    -1.00   0.0       0.0     PASSED   EVD  
+'TEST 9 - test one large matrix'                                                
+   100   8   2   2   8   N     0.00    -1.00  0.82E-02  0.72     PASSED   EVX  
+   100   8   2   2   8   N     0.00    -1.00  0.82E-02  0.72     PASSED   EV   
+   100   8   2   2   8   N     0.00    -1.00  0.81E-02  0.60     PASSED   EVD  
+'End of tests'                                                                  
+Finished    108 tests, with the following results:
+  108 tests completed and passed residual checks.
+    0 tests completed without checking.
+    0 tests skipped for lack of memory.
+    0 tests completed and failed.
+
+
+END OF TESTS.
+exit 0
