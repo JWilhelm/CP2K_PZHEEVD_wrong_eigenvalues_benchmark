@@ -1,0 +1,4 @@
+seed 1: calls  11006283 mean  3.364 max  44 >15:    2931 >30:      95 failed at 400:     0 outside:     0
+seed 2: calls  11007167 mean  3.363 max  47 >15:    2914 >30:      98 failed at 400:     0 outside:     0
+seed 3: calls  10994218 mean  3.363 max  46 >15:    3020 >30:      86 failed at 400:     0 outside:     0
+seed 4: calls  10999366 mean  3.363 max  44 >15:    3016 >30:     100 failed at 400:     0 outside:     0

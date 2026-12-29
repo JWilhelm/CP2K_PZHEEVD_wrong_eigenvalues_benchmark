@@ -1,0 +1,26 @@
+== MAXIT 30
+ INFO =           1   DLAM - D(I) =   8.9105551426959083E-011
+      1 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  1.1E-15
+      1 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  1.2E-15
+      2 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  1.3E-15
+      1 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  1.4E-15
+      1 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  1.6E-15
+      1 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  1.8E-15
+      1 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  9.0E-16
+      8 ZHEEVD INFO =  192  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  6.3E-01
+      8 ZHEEVD INFO =  192  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  7.0E-01
+== MAXIT 100
+ INFO =           0   DLAM - D(I) =   6.3127037979937927E-012
+      4 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  1.1E-15
+      2 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  1.2E-15
+      3 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  1.3E-15
+      1 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  1.4E-15
+      2 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  1.5E-15
+      2 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  1.6E-15
+      1 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  1.8E-15
+      1 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  7.4E-16
+      2 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  7.6E-16
+      1 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  9.0E-16
+      2 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  9.3E-16
+      2 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  9.5E-16
+      1 ZHEEVD INFO =    0  ZHEEV INFO =  0  largest difference of the eigenvalues, relative:  9.7E-16
