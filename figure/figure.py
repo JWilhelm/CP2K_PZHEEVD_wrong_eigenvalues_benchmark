@@ -31,9 +31,7 @@ def mean_of_four_runs(build, group_size):
 
 fig, (a, b, c) = plt.subplots(1, 3, figsize=(7.4, 3.2), gridspec_kw={"width_ratios": [2.3, 1, 1]})
 number, reference, wrong = eigenvalues("master")
-_, _, right = eigenvalues("pull_request")
 a.plot(number, reference, "o", color="black", ms=5.5, mfc="white", label="reference: LAPACK routine ZHEEV")
-a.plot(number, right, "o", color=ORANGE, ms=2.5, label="this pull request")
 a.plot(number, wrong, "s", color=BLUE, ms=2.5, label="current CP2K master")
 a.set(xlabel="Number of the eigenvalue (lowest 100 of 2660)", ylabel="Eigenvalue of the Dirac matrix (MeV)", xlim=(0, 100), ylim=(-100, 20))
 a.xaxis.set_major_locator(MultipleLocator(20))
@@ -49,7 +47,9 @@ for axis, name, x in ((a, "(a)", 0.02), (b, "(b)", 0.05), (c, "(c)", 0.05)):
     axis.set_axisbelow(True)
     axis.text(x, 0.97, name, transform=axis.transAxes, va="top", fontweight="bold")
     axis.set_title("ReO$_3$, PZHEEVD returns wrong results" if axis is a else "ReO$_3$, PZHEEVD works", fontsize=9)
-fig.legend(*a.get_legend_handles_labels(), loc="upper center", ncol=3, frameon=True, fancybox=False, edgecolor="black",
+handles, labels = a.get_legend_handles_labels()
+bars, names = b.get_legend_handles_labels()
+fig.legend(handles + bars[1:], labels + names[1:], loc="upper center", ncol=3, frameon=True, fancybox=False, edgecolor="black",
            facecolor="white", framealpha=1, markerscale=1.5)
 fig.tight_layout(rect=(0, 0, 1, 0.91))
 fig.savefig("wrong_eigenvalues.png", dpi=250)

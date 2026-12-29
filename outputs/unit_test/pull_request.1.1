@@ -1,3 +1,29 @@
-[login4:2455277] SET LD_PRELOAD=/path
-[login4:2455277] SET INJECT_CALL=1
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
+[login4:3755956] SET LD_PRELOAD=libinject.so
+[login4:3755956] SET INJECT_CALL=1
+ ABORT in fm/cp_cfm_diag.F:288 PZHEEVD returned wrong eigenvalues. Try PREFERRED_DIAG_LIBRARY ELPA.
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+#0  0x7f54aca3fb2f in ???
+#1  0x7f54aca8d34c in ???
+#2  0x7f54aca3fa85 in ???
+#3  0x7f54aca29872 in ???
+#4  0x7f54bd6b5cb7 in __base_hooks_MOD_cp_abort
+	at base_hooks.F:80
+#5  0x7f54bd6b5cff in __base_hooks_MOD_cp__b
+	at base_hooks.F:181
+#6  0x7f54bda9ab34 in cp_cfm_heevd_base
+	at cp_cfm_diag.F:288
+#7  0x7f54bda9ab34 in __cp_cfm_diag_MOD_cp_cfm_heevd
+	at cp_cfm_diag.F:141
+#8  0x403ebb in check_solve
+	at cp_cfm_diag_unittest.F:139
+#9  0x402259 in cp_cfm_diag_unittest
+	at cp_cfm_diag_unittest.F:38
+#10  0x402259 in main
+	at cp_cfm_diag_unittest.F:9
+--------------------------------------------------------------------------
+prterun noticed that process rank 0 with PID 3755959 on node login4 exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------

@@ -1,8 +1,144 @@
-[login4:2455875] SET LD_PRELOAD=/path
-[login4:2455875] SET INJECT_CALL=60
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
+[login4:3756574] SET LD_PRELOAD=libinject.so
+[login4:3756574] SET INJECT_CALL=60
+ ABORT in fm/cp_cfm_diag.F:288 PZHEEVD returned wrong eigenvalues. Try PREFERRED_DIAG_LIBRARY ELPA.
+ ABORT in fm/cp_cfm_diag.F:288 PZHEEVD returned wrong eigenvalues. Try PREFERRED_DIAG_LIBRARY ELPA.
+ ABORT in fm/cp_cfm_diag.F:288 PZHEEVD returned wrong eigenvalues. Try PREFERRED_DIAG_LIBRARY ELPA.
+ ABORT in fm/cp_cfm_diag.F:288 PZHEEVD returned wrong eigenvalues. Try PREFERRED_DIAG_LIBRARY ELPA.
+ ABORT in fm/cp_cfm_diag.F:288 PZHEEVD returned wrong eigenvalues. Try PREFERRED_DIAG_LIBRARY ELPA.
+ ABORT in fm/cp_cfm_diag.F:288 PZHEEVD returned wrong eigenvalues. Try PREFERRED_DIAG_LIBRARY ELPA.
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+
+Program received signal SIGABRT: Process abort signal.
+
+Backtrace for this error:
+#0  0x7f9a8823fb2f in ???
+#1  0x7f9a8828d34c in ???
+#2  0x7f9a8823fa85 in ???
+#3  0x7f9a88229872 in ???
+#0  0x7effdca3fb2f in ???
+#1  0x7effdca8d34c in ???
+#2  0x7effdca3fa85 in ???
+#3  0x7effdca29872 in ???
+#4  0x7f9a98fc8cb7 in __base_hooks_MOD_cp_abort
+	at base_hooks.F:80
+#5  0x7f9a98fc8cff in __base_hooks_MOD_cp__b
+	at base_hooks.F:181
+#4  0x7effed66dcb7 in __base_hooks_MOD_cp_abort
+	at base_hooks.F:80
+#5  0x7effed66dcff in __base_hooks_MOD_cp__b
+	at base_hooks.F:181
+#6  0x7f9a993adb34 in cp_cfm_heevd_base
+	at cp_cfm_diag.F:288
+#7  0x7f9a993adb34 in __cp_cfm_diag_MOD_cp_cfm_heevd
+	at cp_cfm_diag.F:141
+#6  0x7effeda52b34 in cp_cfm_heevd_base
+	at cp_cfm_diag.F:288
+#7  0x7effeda52b34 in __cp_cfm_diag_MOD_cp_cfm_heevd
+	at cp_cfm_diag.F:141
+#8  0x403ebb in check_solve
+	at cp_cfm_diag_unittest.F:139
+#9  0x402259 in cp_cfm_diag_unittest
+	at cp_cfm_diag_unittest.F:38
+#10  0x402259 in main
+	at cp_cfm_diag_unittest.F:9
+#8  0x403ebb in check_solve
+	at cp_cfm_diag_unittest.F:139
+#9  0x402259 in cp_cfm_diag_unittest
+	at cp_cfm_diag_unittest.F:38
+#10  0x402259 in main
+	at cp_cfm_diag_unittest.F:9
+#0  0x7fb31343fb2f in ???
+#1  0x7fb31348d34c in ???
+#2  0x7fb31343fa85 in ???
+#3  0x7fb313429872 in ???
+#4  0x7fb3241e4cb7 in __base_hooks_MOD_cp_abort
+	at base_hooks.F:80
+#5  0x7fb3241e4cff in __base_hooks_MOD_cp__b
+	at base_hooks.F:181
+#0  0x7f49c443fb2f in ???
+#1  0x7f49c448d34c in ???
+#2  0x7f49c443fa85 in ???
+#3  0x7f49c4429872 in ???
+#0  0x7fbb0e03fb2f in ???
+#1  0x7fbb0e08d34c in ???
+#2  0x7fbb0e03fa85 in ???
+#3  0x7fbb0e029872 in ???
+#4  0x7f49d5119cb7 in __base_hooks_MOD_cp_abort
+	at base_hooks.F:80
+#5  0x7f49d5119cff in __base_hooks_MOD_cp__b
+	at base_hooks.F:181
+#4  0x7fbb1edc3cb7 in __base_hooks_MOD_cp_abort
+	at base_hooks.F:80
+#5  0x7fbb1edc3cff in __base_hooks_MOD_cp__b
+	at base_hooks.F:181
+#0  0x7fb12a43fb2f in ???
+#1  0x7fb12a48d34c in ???
+#2  0x7fb12a43fa85 in ???
+#3  0x7fb12a429872 in ???
+#6  0x7fb3245c9b34 in cp_cfm_heevd_base
+	at cp_cfm_diag.F:288
+#7  0x7fb3245c9b34 in __cp_cfm_diag_MOD_cp_cfm_heevd
+	at cp_cfm_diag.F:141
+#4  0x7fb13b158cb7 in __base_hooks_MOD_cp_abort
+	at base_hooks.F:80
+#5  0x7fb13b158cff in __base_hooks_MOD_cp__b
+	at base_hooks.F:181
+#8  0x403ebb in check_solve
+	at cp_cfm_diag_unittest.F:139
+#9  0x402259 in cp_cfm_diag_unittest
+	at cp_cfm_diag_unittest.F:38
+#10  0x402259 in main
+	at cp_cfm_diag_unittest.F:9
+#6  0x7f49d54feb34 in cp_cfm_heevd_base
+	at cp_cfm_diag.F:288
+#7  0x7f49d54feb34 in __cp_cfm_diag_MOD_cp_cfm_heevd
+	at cp_cfm_diag.F:141
+#6  0x7fbb1f1a8b34 in cp_cfm_heevd_base
+	at cp_cfm_diag.F:288
+#7  0x7fbb1f1a8b34 in __cp_cfm_diag_MOD_cp_cfm_heevd
+	at cp_cfm_diag.F:141
+#8  0x403ebb in check_solve
+	at cp_cfm_diag_unittest.F:139
+#9  0x402259 in cp_cfm_diag_unittest
+	at cp_cfm_diag_unittest.F:38
+#10  0x402259 in main
+	at cp_cfm_diag_unittest.F:9
+#6  0x7fb13b53db34 in cp_cfm_heevd_base
+	at cp_cfm_diag.F:288
+#7  0x7fb13b53db34 in __cp_cfm_diag_MOD_cp_cfm_heevd
+	at cp_cfm_diag.F:141
+#8  0x403ebb in check_solve
+	at cp_cfm_diag_unittest.F:139
+#9  0x402259 in cp_cfm_diag_unittest
+	at cp_cfm_diag_unittest.F:38
+#10  0x402259 in main
+	at cp_cfm_diag_unittest.F:9
+#8  0x403ebb in check_solve
+	at cp_cfm_diag_unittest.F:139
+#9  0x402259 in cp_cfm_diag_unittest
+	at cp_cfm_diag_unittest.F:38
+#10  0x402259 in main
+	at cp_cfm_diag_unittest.F:9
+--------------------------------------------------------------------------
+prterun noticed that process rank 1 with PID 3756581 on node login4 exited on
+signal 6 (Aborted).
+--------------------------------------------------------------------------

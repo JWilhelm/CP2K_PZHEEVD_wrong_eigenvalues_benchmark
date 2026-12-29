@@ -18,13 +18,13 @@
  DBCSR| Split modifier for TAS multiplication algorithm                  1.0E+00 (U)
 
 
-  **** **** ******  **  PROGRAM STARTED AT               2026-12-29 11:45:00.844
+  **** **** ******  **  PROGRAM STARTED AT               2026-12-29 15:24:57.472
  ***** ** ***  *** **   PROGRAM STARTED ON                                login4
  **    ****   ******    PROGRAM STARTED BY                              user
- ***** **    ** ** **   PROGRAM PROCESS ID                               2534388
-  **** **  *******  **  PROGRAM STARTED IN /path
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3761234
+  **** **  *******  **  PROGRAM STARTED IN user_Jan
                                            /39_gw_p44/0154_pzheevd_silent_failur
-                                           e/timing/master.g4.11
+                                           e/timing/master.g4.21
 
  CP2K| version string:                 CP2K version 2026.2 (Development Version)
  CP2K| source code revision number:                                      c9b3416
@@ -35,15 +35,15 @@
  CP2K| Program compiled on                                                login4
  CP2K| Program compiled with                                  GCC version 14.3.0
  CP2K| Program compiled for                                               x86_64
- CP2K| Program compiled in                           /tmp/build
- CP2K| Program executable     /path
+ CP2K| Program compiled in                           /tmp/user_build_pzheevd
+ CP2K| Program executable     01
  CP2K|                        54_pzheevd_silent_failure/runtime_master/cp2k.psmp
- CP2K| Data directory path    /path
+ CP2K| Data directory path    01
  CP2K|                        54_pzheevd_silent_failure/source/data
  CP2K| Input file name                                                    g4.inp
 
  GLOBAL| Force Environment number                                              1
- GLOBAL| Basis set file name            /path
+ GLOBAL| Basis set file name            39
  GLOBAL| Potential file name                                      ALL_POTENTIALS
  GLOBAL| MM Potential file name                                     MM_POTENTIAL
  GLOBAL| Coordinate file name                                      __STD_INPUT__
@@ -71,12 +71,12 @@
  MEMORY| system memory details [Kb]
  MEMORY|                        rank 0           min           max       average
  MEMORY| MemTotal            526933628     526933628     526933628     526933628
- MEMORY| MemFree             273784136     273784136     273784136     273784136
+ MEMORY| MemFree             237481112     237480600     237481112     237480728
  MEMORY| Buffers                    32            32            32            32
- MEMORY| Cached               45600732      45600732      45600732      45600732
- MEMORY| Slab                 36128248      36128248      36128248      36128248
- MEMORY| SReclaimable         30493176      30493176      30493176      30493176
- MEMORY| MemLikelyFree       339573692     339573692     339573692     339573692
+ MEMORY| Cached               49851260      49851260      49851260      49851260
+ MEMORY| Slab                 36976572      36976572      36976572      36976572
+ MEMORY| SReclaimable         31275888      31275888      31275888      31275888
+ MEMORY| MemLikelyFree       308328860     308328348     308328860     308328476
 
  GLOBAL| FFT backend in use                                                 FFTW
  GLOBAL| FFTW guru interface                                                   T
@@ -4733,36 +4733,36 @@
 
   Step     Update method      Time    Convergence         Total energy    Change
   ------------------------------------------------------------------------------
-     1 NoMix/Diag. 0.20E+00    2.3   503.82492321    -28292.5704706883 -2.83E+04
-     2 Broy./Diag. 0.20E+00    2.8     7.55584009    -28323.2233292697 -3.07E+01
-     3 Broy./Diag. 0.20E+00    2.7     3.88472053    -28317.2336872313  5.99E+00
-     4 Broy./Diag. 0.20E+00    2.8     0.52568018    -28313.2895855231  3.94E+00
-     5 Broy./Diag. 0.20E+00    2.8     0.72366627    -28313.1388136922  1.51E-01
-     6 Broy./Diag. 0.20E+00    2.8     2.09237796    -28321.2234140270 -8.08E+00
+     1 NoMix/Diag. 0.20E+00    2.5   503.82492320    -28292.5704706881 -2.83E+04
+     2 Broy./Diag. 0.20E+00    3.0     7.55584006    -28323.2233292696 -3.07E+01
+     3 Broy./Diag. 0.20E+00    3.0     3.88472054    -28317.2336872317  5.99E+00
+     4 Broy./Diag. 0.20E+00    3.0     0.52568021    -28313.2895855230  3.94E+00
+     5 Broy./Diag. 0.20E+00    3.0     0.72366628    -28313.1388136922  1.51E-01
+     6 Broy./Diag. 0.20E+00    3.0     2.09237793    -28321.2234140276 -8.08E+00
 
   Leaving inner SCF loop after reaching     6 steps.
 
 
   Electronic density on regular grids:       -100.8316560619       97.1683439381
   Core density on regular grids:              198.0000000000        0.0000000000
-  Hard and soft densities (Lebedev):         -276.7943487839     -179.6260051026
+  Hard and soft densities (Lebedev):         -276.7943487839     -179.6260051025
   Total Rho_soft + Rho1_hard - Rho1_soft     -197.9999997433
   Total charge density (r-space):               0.0000002567
   Total Rho_soft + Rho0_soft (g-space):        -0.0000007702
 
   Overlap energy of the core charge distribution:               0.00000044641599
   Self energy of the core charge distribution:              -6784.59353627946984
-  Core Hamiltonian energy:                                 -25124.68009105674719
-  Hartree energy:                                             332.39436974768512
-  Exchange-correlation energy:                               -113.12790479576222
+  Core Hamiltonian energy:                                 -25124.68009105694728
+  Hartree energy:                                             332.39436974777556
+  Exchange-correlation energy:                               -113.12790479569898
 
-  GAPW| Exc from hard and soft atomic rho1:                  -552.81557941143785
-  GAPW| local Eh = 1 center integrals:                       3921.60357378194931
-  Electronic entropic energy:                                  -0.00422963800047
-  Fermi energy:                                                 0.22075995616370
+  GAPW| Exc from hard and soft atomic rho1:                  -552.81557941148208
+  GAPW| local Eh = 1 center integrals:                       3921.60357378142271
+  Electronic entropic energy:                                  -0.00422963800046
+  Fermi energy:                                                 0.22075995616455
 
-  Total energy:                                            -28321.22341402695019
-  Total energy (extrapolated to T->0):                     -28321.22129920795123
+  Total energy:                                            -28321.22341402756501
+  Total energy (extrapolated to T->0):                     -28321.22129920856605
 
  *** WARNING in qs_scf.F:1083 :: SCF run NOT converged ***
 
@@ -4799,7 +4799,7 @@
   Total Charge                                                           -0.016
  !-----------------------------------------------------------------------------!
 
- ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]         -28321.223414026950195
+ ENERGY| Total FORCE_EVAL ( QS ) energy [hartree]         -28321.223414027565013
 
  -------------------------------------------------------------------------------
  -                                                                             -
@@ -4861,36 +4861,36 @@
  -------------------------------------------------------------------------------
  ROUTINE                          CALLS           SELF TIME          TOTAL TIME
                                           AVERAGE   MAXIMUM   AVERAGE   MAXIMUM
- library                            252     0.000     0.000     0.049     0.065
- 2d_local                           118     0.000     0.000     0.030     0.040
- 2d_l_bw_o_54_54_27                  42     0.018     0.025     0.018     0.025
- 1d_local                           118     0.000     0.000     0.013     0.018
- 2d_l_fw_o_54_54_27                  37     0.011     0.013     0.011     0.013
- 1d_l_bw_o_108_729                   42     0.007     0.010     0.007     0.010
+ library                            252     0.000     0.000     0.058     0.068
+ 2d_local                           118     0.000     0.000     0.036     0.044
+ 2d_l_bw_o_54_54_27                  42     0.022     0.028     0.022     0.028
+ 1d_local                           118     0.000     0.000     0.016     0.018
+ 2d_l_fw_o_54_54_27                  37     0.012     0.014     0.012     0.014
+ 1d_l_bw_o_108_729                   42     0.009     0.011     0.009     0.011
+ 1d_l_fw_o_108_729                   37     0.006     0.006     0.006     0.006
  register_2d_local                    8     0.000     0.000     0.006     0.006
- 1d_l_fw_o_108_729                   37     0.005     0.006     0.005     0.006
- register_2d_l_fw_o_54_54_27          1     0.001     0.002     0.001     0.002
  register_2d_l_fw_o_18_18_9           1     0.001     0.001     0.001     0.001
+ register_2d_l_fw_o_54_54_27          1     0.001     0.001     0.001     0.001
  register_2d_l_bw_o_18_18_9           1     0.001     0.001     0.001     0.001
- register_1d_local                    8     0.000     0.000     0.001     0.001
  2d_l_bw_o_30_30_15                   6     0.001     0.001     0.001     0.001
- register_2d_l_bw_o_54_54_27          1     0.001     0.001     0.001     0.001
  register_2d_l_fw_o_30_30_15          1     0.001     0.001     0.001     0.001
+ register_2d_l_bw_o_54_54_27          1     0.001     0.001     0.001     0.001
+ register_1d_local                    8     0.000     0.000     0.001     0.001
  2d_l_fw_o_30_30_15                   7     0.000     0.000     0.000     0.000
  register_2d_l_bw_o_30_30_15          1     0.000     0.000     0.000     0.000
- 1d_l_fw_o_60_225                     7     0.000     0.000     0.000     0.000
- 1d_l_bw_o_60_225                     6     0.000     0.000     0.000     0.000
- register_1d_l_fw_o_108_729           1     0.000     0.000     0.000     0.000
  2d_l_bw_o_18_18_9                    6     0.000     0.000     0.000     0.000
+ 1d_l_bw_o_60_225                     6     0.000     0.000     0.000     0.000
+ 1d_l_fw_o_60_225                     7     0.000     0.000     0.000     0.000
  register_2d_l_fw_o_9_9_5             1     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_108_729           1     0.000     0.000     0.000     0.000
- 2d_l_fw_o_18_18_9                    7     0.000     0.000     0.000     0.000
  1d_l_bw_o_36_82                      6     0.000     0.000     0.000     0.000
- register_1d_l_fw_o_36_82             1     0.000     0.000     0.000     0.000
+ 2d_l_fw_o_18_18_9                    7     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_108_729           1     0.000     0.000     0.000     0.000
  1d_l_fw_o_36_82                      7     0.000     0.000     0.000     0.000
- register_2d_l_bw_o_9_9_5             1     0.000     0.000     0.000     0.000
- register_1d_l_bw_o_36_82             1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_108_729           1     0.000     0.000     0.000     0.000
  2d_l_bw_o_9_9_5                      6     0.000     0.000     0.000     0.000
+ register_1d_l_fw_o_36_82             1     0.000     0.000     0.000     0.000
+ register_1d_l_bw_o_36_82             1     0.000     0.000     0.000     0.000
+ register_2d_l_bw_o_9_9_5             1     0.000     0.000     0.000     0.000
  register_1d_l_fw_o_60_225            1     0.000     0.000     0.000     0.000
  1d_l_fw_o_20_21                      7     0.000     0.000     0.000     0.000
  register_1d_l_bw_o_60_225            1     0.000     0.000     0.000     0.000
@@ -4909,7 +4909,7 @@
  Host                                                  7          62          67
  -------------------------------------------------------------------------------
 
- MEMORY| Estimated peak process memory [MiB]                                1220
+ MEMORY| Estimated peak process memory [MiB]                                1221
 
  -------------------------------------------------------------------------------
  ----                             MULTIGRID INFO                            ----
@@ -5022,57 +5022,60 @@
  -------------------------------------------------------------------------------
  SUBROUTINE                       CALLS  ASD         SELF TIME        TOTAL TIME
                                 MAXIMUM       AVERAGE  MAXIMUM  AVERAGE  MAXIMUM
- CP2K                                 1  1.0    0.005    0.006   25.174   25.174
- qs_energies                          1  2.0    0.000    0.000   18.446   18.446
- scf_env_do_scf                       1  3.0    0.000    0.000   16.683   16.683
- scf_env_do_scf_inner_loop            6  4.0    0.001    0.001   16.683   16.683
- qs_ks_update_qs_env                  6  5.0    0.000    0.000    8.103    8.157
- rebuild_ks_matrix                    6  6.0    0.000    0.000    8.028    8.082
- qs_ks_build_kohn_sham_matrix         6  7.0    0.002    0.002    8.028    8.082
- qs_init_subsys                       1  2.0    0.005    0.005    6.658    6.658
- qs_env_setup                         1  3.0    0.000    0.000    6.579    6.595
- qs_env_rebuild_pw_env                2  3.5    0.000    0.000    6.579    6.595
- pw_env_rebuild                       1  5.0    0.000    0.000    6.579    6.595
- compute_max_radius                   1  6.0    6.522    6.548    6.522    6.548
- qs_scf_new_mos_kp                    6  5.0    0.000    0.000    4.889    5.043
- do_general_diag_kp                   6  6.0    0.004    0.005    4.889    5.043
- qs_rho_update_rho_low                7  5.0    0.000    0.000    4.033    4.039
- cp_cfm_geeig_canon                  48  7.0    0.001    0.001    3.681    3.718
- sum_up_and_integrate                 6  8.0    0.000    0.000    3.511    3.519
- integrate_v_rspace                   6  9.0    0.000    0.000    3.510    3.519
- grid_integrate_task_list             6 10.0    3.420    3.455    3.420    3.455
- calculate_rho_elec                   7  6.0    0.001    0.001    3.308    3.314
- cp_cfm_heevd                        96  8.0    0.000    0.000    3.172    3.209
- cp_cfm_heevd_base                   96  9.0    3.172    3.209    3.172    3.209
- grid_collocate_task_list             7  7.0    3.126    3.204    3.126    3.204
- prepare_gapw_den                     6  8.0    0.005    0.011    2.951    2.951
- calculate_rho_atom                  12  9.0    1.754    2.889    1.755    2.889
- mp_sum_dv                           42  8.4    1.286    2.598    1.286    2.598
- qs_energies_init_hamiltonians        1  3.0    0.000    0.000    1.145    1.145
- build_core_hamiltonian_matrix        1  4.0    0.001    0.001    0.936    1.087
- cp_cfm_gemm                        192  8.5    0.763    0.765    0.763    0.765
- calculate_rho_atom_coeff             7  6.0    0.613    0.714    0.725    0.726
- mp_sum_d                           552  2.2    0.371    0.723    0.371    0.723
- build_core_ae                        1  5.0    0.597    0.720    0.597    0.720
- update_ks_atom                       6  8.0    0.591    0.648    0.608    0.663
- qs_env_update_s_mstruct              1  4.0    0.000    0.000    0.206    0.604
- qs_create_task_list                  1  5.0    0.000    0.000    0.194    0.594
- generate_qs_task_list                1  6.0    0.023    0.027    0.194    0.594
- distribute_tasks                     1  7.0    0.007    0.007    0.165    0.571
- load_balance_replicated              1  8.0    0.001    0.001    0.154    0.561
- mp_allgather_l                       2  9.0    0.154    0.560    0.154    0.560
- init_scf_run                         1  3.0    0.000    0.000    0.548    0.554
- scf_env_initial_rho_setup            1  4.0    0.000    0.000    0.548    0.554
- kpoint_operator_prepare              7  7.0    0.006    0.007    0.364    0.533
+ CP2K                                 1  1.0    0.007    0.007   26.494   26.494
+ qs_energies                          1  2.0    0.000    0.000   19.800   19.800
+ scf_env_do_scf                       1  3.0    0.000    0.000   18.015   18.016
+ scf_env_do_scf_inner_loop            6  4.0    0.001    0.001   18.015   18.016
+ qs_ks_update_qs_env                  6  5.0    0.000    0.000    8.375    8.439
+ rebuild_ks_matrix                    6  6.0    0.000    0.000    8.249    8.313
+ qs_ks_build_kohn_sham_matrix         6  7.0    0.002    0.003    8.249    8.313
+ qs_init_subsys                       1  2.0    0.006    0.006    6.619    6.619
+ qs_env_setup                         1  3.0    0.000    0.000    6.528    6.555
+ qs_env_rebuild_pw_env                2  3.5    0.000    0.000    6.528    6.555
+ pw_env_rebuild                       1  5.0    0.000    0.000    6.528    6.555
+ compute_max_radius                   1  6.0    6.363    6.501    6.363    6.501
+ qs_scf_new_mos_kp                    6  5.0    0.000    0.000    5.898    6.030
+ do_general_diag_kp                   6  6.0    0.006    0.009    5.898    6.030
+ cp_cfm_geeig_canon                  48  7.0    0.001    0.001    4.348    4.445
+ qs_rho_update_rho_low                7  5.0    0.000    0.000    4.026    4.040
+ cp_cfm_heevd                        96  8.0    0.000    0.000    3.775    3.874
+ cp_cfm_heevd_base                   96  9.0    3.774    3.873    3.774    3.873
+ sum_up_and_integrate                 6  8.0    0.000    0.000    3.598    3.612
+ integrate_v_rspace                   6  9.0    0.000    0.000    3.597    3.611
+ grid_integrate_task_list             6 10.0    3.473    3.508    3.473    3.508
+ calculate_rho_elec                   7  6.0    0.001    0.001    3.290    3.300
+ grid_collocate_task_list             7  7.0    3.092    3.163    3.092    3.163
+ prepare_gapw_den                     6  8.0    0.008    0.017    2.909    2.909
+ calculate_rho_atom                  12  9.0    1.704    2.823    1.705    2.824
+ mp_sum_dv                           42  8.4    1.295    2.584    1.295    2.584
+ qs_energies_init_hamiltonians        1  3.0    0.000    0.000    1.165    1.165
+ build_core_hamiltonian_matrix        1  4.0    0.001    0.001    0.955    1.097
+ cp_cfm_gemm                        192  8.5    0.856    0.862    0.856    0.862
+ mp_sum_d                           552  2.2    0.417    0.800    0.417    0.800
+ calculate_rho_atom_coeff             7  6.0    0.633    0.713    0.736    0.739
+ build_core_ae                        1  5.0    0.605    0.713    0.605    0.713
+ update_ks_atom                       6  8.0    0.622    0.689    0.646    0.710
+ kpoint_operator_prepare              7  7.0    0.006    0.008    0.460    0.616
+ qs_env_update_s_mstruct              1  4.0    0.000    0.000    0.208    0.610
+ qs_create_task_list                  1  5.0    0.000    0.000    0.195    0.599
+ generate_qs_task_list                1  6.0    0.025    0.029    0.195    0.599
+ Vh_1c_gg_integrals                   6  8.0    0.223    0.431    0.509    0.572
+ distribute_tasks                     1  7.0    0.011    0.011    0.162    0.572
+ init_scf_run                         1  3.0    0.000    0.000    0.548    0.553
+ scf_env_initial_rho_setup            1  4.0    0.000    0.000    0.548    0.553
+ load_balance_replicated              1  8.0    0.001    0.002    0.144    0.553
+ mp_allgather_l                       2  9.0    0.142    0.551    0.142    0.551
+ kpoint_density_transform             6  7.0    0.001    0.001    0.549    0.551
+ kpoint_density_transform_batch       6  8.0    0.026    0.033    0.548    0.549
  -------------------------------------------------------------------------------
 
  The number of warnings for this run is : 1
  
  -------------------------------------------------------------------------------
-  **** **** ******  **  PROGRAM ENDED AT                 2026-12-29 11:45:26.229
+  **** **** ******  **  PROGRAM ENDED AT                 2026-12-29 15:25:24.169
  ***** ** ***  *** **   PROGRAM RAN ON                                    login4
  **    ****   ******    PROGRAM RAN BY                                  user
- ***** **    ** ** **   PROGRAM PROCESS ID                               2534388
-  **** **  *******  **  PROGRAM STOPPED IN /path
+ ***** **    ** ** **   PROGRAM PROCESS ID                               3761234
+  **** **  *******  **  PROGRAM STOPPED IN user_Jan
                                            /39_gw_p44/0154_pzheevd_silent_failur
-                                           e/timing/master.g4.11
+                                           e/timing/master.g4.21

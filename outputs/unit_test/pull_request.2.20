@@ -1,4 +1,27 @@
-[login4:2455407] SET LD_PRELOAD=/path
-[login4:2455407] SET INJECT_CALL=20
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
+[login4:3756122] SET LD_PRELOAD=libinject.so
+[login4:3756122] SET INJECT_CALL=20
+ERROR STOP Large eigenpair residual
+
+Error termination. Backtrace:
+ERROR STOP Large eigenpair residual
+
+Error termination. Backtrace:
+#0  0x4053fe in check_solve
+	at cp_cfm_diag_unittest.F:152
+#1  0x402259 in cp_cfm_diag_unittest
+	at cp_cfm_diag_unittest.F:38
+#2  0x402259 in main
+	at cp_cfm_diag_unittest.F:9
+#0  0x4053fe in check_solve
+	at cp_cfm_diag_unittest.F:152
+#1  0x402259 in cp_cfm_diag_unittest
+	at cp_cfm_diag_unittest.F:38
+#2  0x402259 in main
+	at cp_cfm_diag_unittest.F:9
+--------------------------------------------------------------------------
+prterun detected that one or more processes exited with non-zero status,
+thus causing the job to be terminated. The first process to do so was:
+
+   Process name: [prterun-login4-3756122@1,1]
+   Exit code:    1
+--------------------------------------------------------------------------

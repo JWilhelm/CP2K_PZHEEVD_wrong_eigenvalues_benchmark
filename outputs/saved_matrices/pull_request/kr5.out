@@ -1,40 +1,20 @@
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy    1 error  1.26E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy    2 error  1.34E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy    3 error  1.62E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy    4 error  1.72E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy    5 error  1.34E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy    6 error  1.43E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy    7 error  1.24E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy    8 error  1.91E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy    9 error  1.24E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy   10 error  1.53E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy   11 error  1.34E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy   12 error  1.91E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy   13 error  1.34E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy   14 error  1.81E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy   15 error  1.53E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy   16 error  1.91E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy   17 error  1.53E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy   18 error  3.06E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy   19 error  1.91E-15
- WARNING in fm/cp_cfm_diag.F:296 PZHEEVD returned wrong eigenpairs: matrix diagonalised again with PZHEEV
-order   153 copy   20 error  1.53E-15
+copy 1 stopped by CP2K
+copy 2 stopped by CP2K
+copy 3 stopped by CP2K
+copy 4 stopped by CP2K
+copy 5 stopped by CP2K
+copy 6 stopped by CP2K
+copy 7 stopped by CP2K
+copy 8 stopped by CP2K
+copy 9 stopped by CP2K
+copy 10 stopped by CP2K
+copy 11 stopped by CP2K
+copy 12 stopped by CP2K
+copy 13 stopped by CP2K
+copy 14 stopped by CP2K
+copy 15 stopped by CP2K
+copy 16 stopped by CP2K
+copy 17 stopped by CP2K
+copy 18 stopped by CP2K
+copy 19 stopped by CP2K
+copy 20 stopped by CP2K
